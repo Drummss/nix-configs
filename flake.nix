@@ -4,26 +4,27 @@
 
   inputs = {
     nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixos-unstable";
+      url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    };
+    nixpkgs-postgres = {
+      url = "github:NixOS/nixpkgs/nixos-26.05";
     };
     authentik-nix = {
       url = "github:nix-community/authentik-nix";
     };
     pelican-wings = {
       url = "path:./packages/pelican-wings";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     infernal-ui = {
       url = "github:Drummss/infernal-ui/main";
-    };
-    vscode-server = {
-      url = "github:msteen/nixos-vscode-server";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     simple-nixos-mailserver = {
       url = "git+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-cypht = {
+    cypht = {
       url = "path:./packages/cypht";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -35,12 +36,12 @@ cypht = {
     {
       self,
       nixpkgs,
+      nixpkgs-postgres,
       authentik-nix,
       pelican-wings,
       infernal-ui,
-      vscode-server,
       simple-nixos-mailserver,
-cypht,
+      cypht,
     }:
     {
       # nixosConfigurations is the key that nixos-rebuild looks for.
@@ -51,6 +52,10 @@ cypht,
           # is x86_64-linux, so I'm only going to define that
           system = "x86_64-linux";
 
+          specialArgs = {
+            postgresPkgs = nixpkgs-postgres.legacyPackages.x86_64-linux;
+          };
+
           # Import our old system configuration.nix
           modules = [
             ./hosts/singularity/configuration.nix
@@ -59,10 +64,19 @@ cypht,
 
             authentik-nix.nixosModules.default
             pelican-wings.nixosModules.default
-            vscode-server.nixosModules.default
             simple-nixos-mailserver.nixosModules.mailserver
+            cypht.nixosModules.default
 
             {
+              # Use our custom Pelican Wings implementation.
+              disabledModules = [
+                "services/misc/pelican-wings.nix"
+              ];
+
+              # Work around broken NixOS documentation redirects.
+              # TODO: Remove when fixed upstream.
+              documentation.nixos.checkRedirects = false;
+
               nixpkgs.overlays = [
                 infernal-ui.overlays.default
               ];

@@ -75,6 +75,8 @@
   services.rsyslogd.enable = true;
   services.rsyslogd.extraConfig = "*.* @127.0.0.1:6514;RSYSLOG_SyslogProtocol23Format";
 
+  programs.nix-ld.enable = true;
+
   # Rotate logs with cron
   services.cron.enable = true;
   services.cron.systemCronJobs = [

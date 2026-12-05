@@ -1,17 +1,18 @@
-{ pkgs, lib, ... }: 
+{ lib, postgresPkgs, ... }: 
 {
   services.postgresql = {
     enable = true;
-    package = pkgs.postgresql_14;
+    package = postgresPkgs.postgresql_14;
     dataDir = "/var/lib/postgres";
     settings = {
       listen_addresses = lib.mkForce "*";
     };
     authentication = ''
       local     all         postgres    peer
-      local     all         all         md5
       local     nextcloud   nextcloud   peer
-      
+      local     git         git         peer
+      local     all         all         md5
+
       host      all         all         0.0.0.0/0       md5
     '';
   };

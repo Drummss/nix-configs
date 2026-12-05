@@ -1,11 +1,9 @@
 {
   buildGoModule,
   fetchFromGitHub,
-  go_1_25,
 }: buildGoModule rec {
   pname = "pelican-wings";
   version = "1.0.0-beta22";
-  go = go_1_25;
 
   src = fetchFromGitHub {
     owner = "pelican-dev";
