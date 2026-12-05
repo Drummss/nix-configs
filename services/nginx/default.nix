@@ -1,18 +1,13 @@
+# nginx itself, the TLS certificates, and sites with no service of their own.
+# A site that fronts a service lives next to that service in services/<app>/.
 { ... }:
 {
   imports = [
     ./certs.nix
-    ./vhosts/ovenmediaengine
     ./vhosts/unkn
     ./vhosts/foundry.nix
-    #./vhosts/matrix.nix
-    ./vhosts/grafana.nix
     ./vhosts/singularity.nix
-    ./vhosts/infernal-ui.nix
-    #./vhosts/pandabot.nix
-    ./vhosts/pelican.nix
-    #./vhosts/pterodactyl.nix
-    ./vhosts/verdaccio.nix
+    # ./vhosts/anteres.nix
   ];
 
   services.nginx = {

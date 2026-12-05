@@ -3,29 +3,37 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 { config, pkgs, lib, ... }: {
-  imports = [ # Include the results of the hardware scan.
-    ./config
+  imports = [
     ./users.nix
     ./hardware-configuration.nix
     ./network-configuration.nix
     ../../common
-    
-    #../../services/audiobookshelf
+
+    # Reusable building blocks (they only declare options).
+    ../../modules
+
+    # What actually runs on this host. A directory import means its default.nix.
+    # ../../services/audiobookshelf
+    ../../services/authentik
     ../../services/bots
-    #../../services/gh-runner
+    ../../services/databases
+    ../../services/fail2ban.nix
+    ../../services/forgejo
+    # ../../services/gh-runner
+    ../../services/headscale
+    ../../services/infernal-ui-docs
+    ../../services/mail
+    # ../../services/matrix
     ../../services/monitoring
     ../../services/nextcloud
-    ../../services/nginx # equivalent to appending /default.nix
+    ../../services/nginx
+    ../../services/ovenmediaengine
+    ../../services/pelican
+    # ../../services/pterodactyl/panel
+    # ../../services/pterodactyl/wings
     ../../services/ssh.nix
-    #../../services/pterodactyl/panel
-    #../../services/pterodactyl/wings
-
-    ../../modules/authentik
-    ../../modules/databases
-    ../../modules/forgejo
-    ../../modules/headscale
-    ../../modules/mail
-    ../../modules/vscode
+    ../../services/verdaccio
+    ../../services/vscode
   ];
 
   system.stateVersion = "26.05";
@@ -61,13 +69,6 @@
   ];
 
   virtualisation.oci-containers.backend = "docker";
-
-  services.infernal-ui-docs.enable = true;
-
-  services.pelican-wings.enable = true;
-  systemd.services.pelican-wings.unitConfig.RequiresMountsFor = [ "/var/lib/pelican/volumes" ];
-
-  networking.firewall.allowedTCPPorts = [ 2022 ];
 
   # Enable KSM because the MC servers share a lot of data
   hardware.ksm.enable = true;

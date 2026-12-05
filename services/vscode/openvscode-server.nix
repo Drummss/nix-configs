@@ -4,7 +4,7 @@ let
   user = "drummss";
   home = "/home/${user}";
 
-  codex-cli = pkgs.callPackage ../../packages/ai/codex-cli.nix {};
+  inherit (pkgs) codex-cli;
 
   vscodeSettings = {
     "nix.enableLanguageServer" = true;

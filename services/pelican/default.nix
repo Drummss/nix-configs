@@ -1,8 +1,15 @@
 { lib, config, ... }:
-with import ./_shared.nix { inherit config; };
+with import ../../lib/nginx.nix;
 let
   dom = config.unknin.domain;
 in {
+  # Game server daemon. The module itself is in modules/pelican-wings.
+  services.pelican-wings.enable = true;
+  systemd.services.pelican-wings.unitConfig.RequiresMountsFor = [ "/var/lib/pelican/volumes" ];
+
+  # Wings SFTP
+  networking.firewall.allowedTCPPorts = [ 2022 ];
+
   services.nginx.virtualHosts."wings.singularity.${dom}" = lib.mkMerge [
   (mkProxyConfig "singularity.${dom}" "http://127.0.0.1:7000/")
   {

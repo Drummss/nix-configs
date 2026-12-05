@@ -7,6 +7,8 @@ let
   dbPassword = (builtins.readFile /var/secrets/pterodactyl/pterodactyl-database-password);
 in
 {
+  imports = [ ./nginx.nix ];
+
   users.groups.pterodactyl = {
     gid = 2050;
   };

@@ -1,4 +1,7 @@
-# This can be built with nixos-rebuild --flake .#myhost build
+# Build with: nixos-rebuild --flake .#singularity build
+#
+# This file only wires inputs together. What runs on a host is decided in
+# hosts/<name>/configuration.nix.
 {
   description = "Drummss Big Bad Nix Configs";
 
@@ -12,10 +15,6 @@
     authentik-nix = {
       url = "github:nix-community/authentik-nix";
     };
-    pelican-wings = {
-      url = "path:./packages/pelican-wings";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     infernal-ui = {
       url = "github:Drummss/infernal-ui/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,62 +23,48 @@
       url = "git+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    cypht = {
-      url = "path:./packages/cypht";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  # Outputs can be anything, but the wiki + some commands define their own
-  # specific keys. Wiki page: https://nixos.wiki/wiki/Flakes#Output_schema
+  # Wiki page on the output schema: https://nixos.wiki/wiki/Flakes#Output_schema
   outputs =
     {
       self,
       nixpkgs,
       nixpkgs-postgres,
       authentik-nix,
-      pelican-wings,
       infernal-ui,
       simple-nixos-mailserver,
-      cypht,
     }:
     {
+      # Our own packages, also usable from other flakes.
+      overlays.default = import ./overlay.nix;
+
       # nixosConfigurations is the key that nixos-rebuild looks for.
       nixosConfigurations = {
         singularity = nixpkgs.lib.nixosSystem {
-          # A lot of times online you will see the use of flake-utils + a
-          # function which iterates over many possible systems. My system
-          # is x86_64-linux, so I'm only going to define that
           system = "x86_64-linux";
 
           specialArgs = {
             postgresPkgs = nixpkgs-postgres.legacyPackages.x86_64-linux;
           };
 
-          # Import our old system configuration.nix
           modules = [
             ./hosts/singularity/configuration.nix
 
-            ./modules/infernal-ui-docs.nix
-
+            # Modules from other flakes.
             authentik-nix.nixosModules.default
-            pelican-wings.nixosModules.default
             simple-nixos-mailserver.nixosModules.mailserver
-            cypht.nixosModules.default
 
             {
-              # Use our custom Pelican Wings implementation.
-              disabledModules = [
-                "services/misc/pelican-wings.nix"
+              # Make our packages and infernal-ui's available as pkgs.<name>.
+              nixpkgs.overlays = [
+                self.overlays.default
+                infernal-ui.overlays.default
               ];
 
               # Work around broken NixOS documentation redirects.
               # TODO: Remove when fixed upstream.
               documentation.nixos.checkRedirects = false;
-
-              nixpkgs.overlays = [
-                infernal-ui.overlays.default
-              ];
 
               # Pin the nixpkgs flake to match this flake's revision
               # Source: https://www.tweag.io/blog/2020-07-31-nixos-flakes/ "Pinning Nixpkgs"

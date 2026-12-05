@@ -1,10 +1,10 @@
-{ config, lib, ... }:
-with import ./_shared.nix { inherit config; };
+{ lib, config, ... }:
+with import ../../../lib/nginx.nix;
 let
   dom = config.unknin.domain;
 in {
-    services.nginx.virtualHosts."grafana.${dom}" = lib.mkMerge [
-    (mkProxyConfig dom "http://127.0.0.1:7500/")
+  services.nginx.virtualHosts."pterodactyl.${dom}" = lib.mkMerge [
+    (mkProxyConfig dom "http://127.0.0.1:7000/")
     {
       locations."/" = {
         extraConfig = ''

@@ -1,5 +1,4 @@
 { lib, config, ... }:
-with import ../_shared.nix { inherit config; };
 let
   dom = config.unknin.domain;
 in {

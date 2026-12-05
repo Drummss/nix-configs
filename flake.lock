@@ -60,22 +60,6 @@
         "type": "gitlab"
       }
     },
-    "cypht": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./packages/cypht",
-        "type": "path"
-      },
-      "original": {
-        "path": "./packages/cypht",
-        "type": "path"
-      },
-      "parent": []
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -305,22 +289,6 @@
         "type": "github"
       }
     },
-    "pelican-wings": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./packages/pelican-wings",
-        "type": "path"
-      },
-      "original": {
-        "path": "./packages/pelican-wings",
-        "type": "path"
-      },
-      "parent": []
-    },
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
@@ -374,11 +342,9 @@
     "root": {
       "inputs": {
         "authentik-nix": "authentik-nix",
-        "cypht": "cypht",
         "infernal-ui": "infernal-ui",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-postgres": "nixpkgs-postgres",
-        "pelican-wings": "pelican-wings",
         "simple-nixos-mailserver": "simple-nixos-mailserver"
       }
     },

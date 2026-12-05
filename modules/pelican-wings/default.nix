@@ -4,6 +4,10 @@ let
   cfg = config.services.pelican-wings;
 in
 {
+  # nixpkgs ships its own pelican-wings module; switch it off so this one
+  # can declare the same options.
+  disabledModules = [ "services/misc/pelican-wings.nix" ];
+
   options.services.pelican-wings = {
     enable = lib.mkEnableOption "Pelican Wings daemon";
 
