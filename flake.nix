@@ -23,6 +23,10 @@
       url = "git+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+cypht = {
+      url = "path:./packages/cypht";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # Outputs can be anything, but the wiki + some commands define their own
@@ -36,6 +40,7 @@
       infernal-ui,
       vscode-server,
       simple-nixos-mailserver,
+cypht,
     }:
     {
       # nixosConfigurations is the key that nixos-rebuild looks for.

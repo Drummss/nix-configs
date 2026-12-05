@@ -60,6 +60,22 @@
         "type": "gitlab"
       }
     },
+"cypht": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./packages/cypht",
+        "type": "path"
+      },
+      "original": {
+        "path": "./packages/cypht",
+        "type": "path"
+      },
+      "parent": []
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -388,11 +404,12 @@
     "root": {
       "inputs": {
         "authentik-nix": "authentik-nix",
+"cypht": "cypht",
         "infernal-ui": "infernal-ui",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_2",
+        "nixpkgs-postgres": "nixpkgs-postgres",
         "pelican-wings": "pelican-wings",
-        "simple-nixos-mailserver": "simple-nixos-mailserver",
-        "vscode-server": "vscode-server"
+        "simple-nixos-mailserver": "simple-nixos-mailserver"
       }
     },
     "simple-nixos-mailserver": {
