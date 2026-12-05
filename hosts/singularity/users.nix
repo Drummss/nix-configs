@@ -25,6 +25,7 @@
       group = "drummss";
       home = "/home/drummss";
       shell = pkgs.bashInteractive;
+      homeMode = "711";
       isNormalUser = true;
       extraGroups = [ "wheel" "docker" "nixcfg" ];
       openssh.authorizedKeys.keys = [
