@@ -15,6 +15,7 @@
     # What actually runs on this host. A directory import means its default.nix.
     # ../../services/audiobookshelf
     ../../services/authentik
+    ../../services/bookstack
     ../../services/bots
     ../../services/databases
     ../../services/fail2ban.nix
