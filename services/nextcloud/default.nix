@@ -6,7 +6,7 @@ in {
 
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud34;
     phpPackage = pkgs.php85;
     datadir = "/var/lib/nextcloud";
     hostName = domain;
@@ -17,7 +17,6 @@ in {
     autoUpdateApps.startAt = "05:00:00";
     enableImagemagick = true;
     config = {
-      adminpassFile = "/var/secrets/nextcloud/adminpass.txt";
       dbtype = "pgsql";
       dbhost = "127.0.0.1";
       dbname = "nextcloud";
