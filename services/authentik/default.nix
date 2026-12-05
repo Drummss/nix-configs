@@ -21,6 +21,13 @@ in
         from = "auth@unkn.in";
       };
 
+      # Port 9000 (Authentik's default) is taken by OvenMediaEngine's container.
+      # Set here, NOT as AUTHENTIK_LISTEN__HTTP in authentik.env: that env file is
+      # shared with authentik-worker, and since 2026.8 the worker also binds
+      # listen.http. The env var would override the worker's own [::1]:9001 and
+      # both would fight over the same port, crash-looping the server.
+      listen.http = [ "[::]:9081" ];
+
       avatars = "initials";
       disable_startup_analytics = true;
     };

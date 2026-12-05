@@ -16,10 +16,6 @@
       url = "github:Drummss/infernal-ui/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    simple-nixos-mailserver = {
-      url = "git+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   # Wiki page on the output schema: https://nixos.wiki/wiki/Flakes#Output_schema
@@ -29,7 +25,6 @@
       nixpkgs,
       authentik-nix,
       infernal-ui,
-      simple-nixos-mailserver,
     }:
     {
       # Our own packages, also usable from other flakes.
@@ -45,7 +40,6 @@
 
             # Modules from other flakes.
             authentik-nix.nixosModules.default
-            simple-nixos-mailserver.nixosModules.mailserver
 
             {
               # Make our packages and infernal-ui's available as pkgs.<name>.
