@@ -122,11 +122,12 @@ in
   # ---------- Authentik login source (declarative, idempotent) ----------
   systemd.services.forgejo-authentik-source = {
     description = "Create/update the Authentik OIDC source in Forgejo";
-    after = [ "forgejo.service" ];
+    after = [ "forgejo.service" "authentik.service" ];
+    wants = [ "authentik.service" ];
     requires = [ "forgejo.service" ];
     wantedBy = [ "multi-user.target" ];
     environment = removeAttrs config.systemd.services.forgejo.environment [ "PATH" ];
-    path = [ cfg.package pkgs.gawk pkgs.git ];
+    path = [ cfg.package pkgs.gawk pkgs.git pkgs.curl ];
     serviceConfig = {
       Type = "oneshot";
       User = cfg.user;
@@ -135,6 +136,11 @@ in
     };
     script = ''
       set -eu
+      for _ in $(seq 60); do
+        curl -fsS -o /dev/null --max-time 5 ${authentik.discoveryUrl} && break
+        sleep 2
+      done
+
       secret="$(cat ${authentik.secretFile})"
       args=(
         --name ${authentik.name}
