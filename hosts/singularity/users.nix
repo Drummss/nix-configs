@@ -43,7 +43,7 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINV2JF6dDjXlmUgVlzk7y5VwXx4r5+1rd95e+lU4VayA lucas@blueboi"
       ];
     };
-agent = {
+    agent = {
       isNormalUser = true;
       extraGroups = [ "nixcfg" ];
       openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdbTAtLZyEyRKGYBDsevwq5q4KIBVu4KkaNCsoJ6KsD agent@singularity" ];

@@ -45,6 +45,7 @@ in
       "/var/lib/pterodactyl/volumes" = zfsMountConfig "zstorage/pterodactyl";
       "/var/lib/verdaccio/storage" = zfsMountConfig "zstorage/services/verdaccio";
       "/var/lib/nextcloud" = zfsMountConfig "zstorage/services/nextcloud";
+      "/var/lib/forgejo" = zfsMountConfig "zstorage/services/forgejo";
 
       # ZRoot File Systems
       "/var/lib/docker" = zfsMountConfig "zroot/docker";

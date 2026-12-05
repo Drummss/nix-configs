@@ -22,6 +22,7 @@
 
     ../../modules/authentik
     ../../modules/databases
+    ../../modules/forgejo
     ../../modules/headscale
     ../../modules/mail
     ../../modules/vscode
