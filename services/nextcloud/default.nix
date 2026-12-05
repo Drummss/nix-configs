@@ -60,6 +60,14 @@ in {
     # };
   };
 
+  # The database is managed outside the Nextcloud module (createLocally is
+  # off), so the module doesn't order setup after Postgres. Without this,
+  # setup can start before Postgres accepts connections and fail.
+  systemd.services.nextcloud-setup = {
+    requires = [ "postgresql.service" ];
+    after = [ "postgresql.service" ];
+  };
+
   services.nginx.virtualHosts."${domain}" = {
     forceSSL = true;
     useACMEHost = rootDom;

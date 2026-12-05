@@ -1,9 +1,8 @@
-{ lib, postgresPkgs, ... }: 
+{ lib, pkgs, ... }: 
 {
   services.postgresql = {
     enable = true;
-    package = postgresPkgs.postgresql_14;
-    dataDir = "/var/lib/postgres";
+    package = pkgs.postgresql_18;
     settings = {
       listen_addresses = lib.mkForce "*";
     };

@@ -9,9 +9,6 @@
     nixpkgs = {
       url = "github:NixOS/nixpkgs/nixos-unstable-small";
     };
-    nixpkgs-postgres = {
-      url = "github:NixOS/nixpkgs/nixos-26.05";
-    };
     authentik-nix = {
       url = "github:nix-community/authentik-nix";
     };
@@ -30,7 +27,6 @@
     {
       self,
       nixpkgs,
-      nixpkgs-postgres,
       authentik-nix,
       infernal-ui,
       simple-nixos-mailserver,
@@ -43,10 +39,6 @@
       nixosConfigurations = {
         singularity = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-
-          specialArgs = {
-            postgresPkgs = nixpkgs-postgres.legacyPackages.x86_64-linux;
-          };
 
           modules = [
             ./hosts/singularity/configuration.nix
