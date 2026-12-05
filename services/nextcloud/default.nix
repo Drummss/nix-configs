@@ -6,7 +6,7 @@ in {
 
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud34;
+    package = pkgs.nextcloud35;
     phpPackage = pkgs.php85;
     datadir = "/var/lib/nextcloud";
     hostName = domain;
