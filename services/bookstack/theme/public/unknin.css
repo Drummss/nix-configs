@@ -1,0 +1,435 @@
+/*
+ * Unkn.In theme for BookStack.
+ * Matches the Authentik brand CSS (System → Brands → Custom CSS on
+ * auth.unkn.in): same palette, gradient, radii, glass surfaces and font.
+ * Authentik is dark-only; light mode here is a tinted light take on it.
+ */
+
+:root {
+  --unk-accent: #d24848;
+  --unk-accent-hover: #bd3c3c;
+  --unk-accent-soft: rgba(210, 72, 72, 0.18);
+  --unk-gradient: linear-gradient(90deg, #e8452a, #d24848 50%, #d42050);
+  --unk-surface: rgba(22, 18, 19, 0.78);
+  --unk-border: rgba(255, 255, 255, 0.08);
+  --unk-input: rgba(255, 255, 255, 0.04);
+  --unk-text: #f5f3f3;
+  --unk-text-muted: #a1a1aa;
+  --unk-radius: 6px;
+  --unk-radius-lg: 10px;
+  --unk-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --font-body: var(--unk-font);
+}
+
+/* =========================================================
+   Page background (same backdrop as the Authentik user portal)
+   ========================================================= */
+
+/* Same shape as Authentik's backdrop at roughly half the strength: a reading
+   page sits in front of it far longer than a login screen does.
+
+   It goes on <html>, not <body>: BookStack gives <html> its own background
+   colour and makes both one screen tall, so a <body> background stops one
+   screen down. <html> always paints the whole page, and `fixed` keeps the glow
+   in place behind the content while it scrolls. */
+html.dark-mode {
+  background:
+    radial-gradient(ellipse 70% 60% at 10% 0%, rgba(232, 69, 42, 0.13), rgba(210, 72, 72, 0.03) 45%, transparent 70%) fixed,
+    radial-gradient(ellipse 60% 55% at 95% 100%, rgba(212, 32, 80, 0.10), rgba(210, 72, 72, 0.02) 50%, transparent 70%) fixed,
+    #0f0c0d;
+}
+
+html:not(.dark-mode) {
+  background:
+    radial-gradient(ellipse 70% 60% at 10% 0%, rgba(232, 69, 42, 0.10), transparent 70%) fixed,
+    radial-gradient(ellipse 60% 55% at 95% 100%, rgba(212, 32, 80, 0.08), transparent 70%) fixed,
+    #f7f4f4;
+}
+
+html body {
+  background: transparent;
+}
+
+html.dark-mode body {
+  color: #c9c5c6;
+}
+
+/* =========================================================
+   Header: dark glass bar with the accent line on top, in both modes
+   (the logo has light text, so the bar stays dark)
+   ========================================================= */
+
+#header.primary-background {
+  position: relative;
+  background: rgba(15, 12, 13, 0.82) !important;
+}
+
+/* over the light page the glass reads as muddy grey, so go solid there */
+html:not(.dark-mode) #header.primary-background {
+  background: #141011 !important;
+}
+
+/* No backdrop blur on the header: it scrolls away with the page, so nothing
+   passes behind it, and a blur here would stop the search dropdown inside it
+   from blurring the page (a blurred parent confines its children's blur). */
+#header.primary-background {
+  border-bottom: 1px solid var(--unk-border);
+}
+
+#header.primary-background::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--unk-gradient);
+}
+
+/* phone menu button: thin glass border instead of a solid white box */
+.mobile-menu-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--unk-radius);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"] {
+  border-color: var(--unk-accent);
+}
+
+.unknin-logo {
+  text-decoration: none !important;
+}
+
+.unknin-logo-image {
+  height: 30px;
+  width: auto;
+}
+
+.unknin-tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: #f4a3a3;
+  background: var(--unk-accent-soft);
+  border: 1px solid rgba(210, 72, 72, 0.35);
+}
+
+/* =========================================================
+   Cards (page body, lists, sidebars)
+   ========================================================= */
+
+/* Flat surfaces with a hairline border: they sit on the page rather than
+   float above it. */
+.card {
+  border-radius: 12px;
+}
+
+/* Solid, not translucent: BookStack also uses .card for sticky and
+   drag-to-sort cards that slide over other content, and a see-through surface
+   lets the page bleed through. #151213 is what the flat look resolves to over
+   the page background anyway. (Dropdowns get frosted glass, below.) */
+html.dark-mode .card {
+  background: #151213;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+}
+
+/* Cards that float over the page (search suggestions, breadcrumb and user
+   pickers): frosted glass like the header, mostly opaque so text behind them
+   blurs away instead of showing through. */
+html .global-search-suggestions.card,
+html .dropdown-search-dropdown.card {
+  border-radius: 12px;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+html.dark-mode .global-search-suggestions.card,
+html.dark-mode .dropdown-search-dropdown.card {
+  background: rgba(27, 23, 24, 0.86);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+html:not(.dark-mode) .global-search-suggestions.card,
+html:not(.dark-mode) .dropdown-search-dropdown.card {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 18px 40px -16px rgba(40, 10, 10, 0.25);
+}
+
+/* Light mode: while the suggestions are open the search box sits on the white
+   dropdown, so give it dark text instead of the header's light-on-dark style. */
+html:not(.dark-mode) header .search-box.search-active:focus-within input {
+  background: #f3efef;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #17191d;
+}
+
+html:not(.dark-mode) .card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* List rows in cards (shelves, books, recent items): BookStack forces square
+   corners and paints the hover edge to edge, so inset them and round them.
+   The leading `html` outranks BookStack's equally specific hover rule. */
+html .card .entity-list-item:not(.no-hover, .book-contents .entity-list-item) {
+  margin-inline: 6px;
+  width: auto;  /* BookStack sets 100%, which plus the margins overflows the card */
+  border-radius: var(--unk-radius);
+}
+
+html .card .entity-list-item:not(.no-hover, .book-contents .entity-list-item):last-child {
+  margin-bottom: 6px;
+}
+
+html .card .entity-list-item:not(.no-hover, .book-contents .entity-list-item):hover {
+  border-radius: var(--unk-radius);
+}
+
+html.dark-mode .card .entity-list-item:not(.no-hover, .book-contents .entity-list-item):hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+html:not(.dark-mode) .card .entity-list-item:not(.no-hover, .book-contents .entity-list-item):hover {
+  background-color: rgba(210, 72, 72, 0.06);
+}
+
+/* "View All" footers (home panels, search dropdown): bottom corners follow the
+   card's 12px rounding (minus its 1px border) instead of BookStack's 3px, and
+   hover/focus use the same soft tint as list rows. */
+html .card-footer-link,
+html button.card-footer-link {
+  border-radius: 0 0 11px 11px;
+}
+
+html.dark-mode .card-footer-link,
+html.dark-mode button.card-footer-link {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+html:not(.dark-mode) .card-footer-link,
+html:not(.dark-mode) button.card-footer-link {
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+html.dark-mode .card-footer-link:hover,
+html.dark-mode .card-footer-link:focus,
+html.dark-mode button.card-footer-link:hover,
+html.dark-mode button.card-footer-link:focus {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+html:not(.dark-mode) .card-footer-link:hover,
+html:not(.dark-mode) .card-footer-link:focus,
+html:not(.dark-mode) button.card-footer-link:hover,
+html:not(.dark-mode) button.card-footer-link:focus {
+  background-color: rgba(210, 72, 72, 0.06);
+}
+
+/* Book Navigation sidebar: current page gets rounded corners and the same
+   tint as list rows in cards (BookStack uses a 3px radius and flat grey). */
+html .book-tree .sidebar-page-list .entity-list-item {
+  border-radius: 0 var(--unk-radius) var(--unk-radius) 0;
+}
+
+html.dark-mode .book-tree .sidebar-page-list .entity-list-item.selected {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+html:not(.dark-mode) .book-tree .sidebar-page-list .entity-list-item.selected {
+  background-color: rgba(210, 72, 72, 0.06);
+}
+
+/* =========================================================
+   Phone layout: Info / Content tabs
+   They stick to the top while scrolling, so they get the header's glass
+   rather than BookStack's flat grey blocks.
+   ========================================================= */
+
+html.dark-mode .tri-layout-mobile-tabs {
+  background: rgba(15, 12, 13, 0.88);
+  border-bottom-color: var(--unk-border);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html:not(.dark-mode) .tri-layout-mobile-tabs {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom-color: rgba(0, 0, 0, 0.07);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html .tri-layout-mobile-tab {
+  background-color: transparent;
+  border-bottom-width: 2px;
+}
+
+html.dark-mode .tri-layout-mobile-tab {
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+
+html:not(.dark-mode) .tri-layout-mobile-tab {
+  border-bottom-color: transparent;
+}
+
+html.dark-mode .tri-layout-mobile-tab:first-child {
+  border-inline-end-color: var(--unk-border);
+}
+
+html:not(.dark-mode) .tri-layout-mobile-tab:first-child {
+  border-inline-end-color: rgba(0, 0, 0, 0.07);
+}
+
+/* =========================================================
+   Type
+   ========================================================= */
+
+h1, h2, h3, h4 {
+  font-family: var(--unk-font);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4 {
+  color: var(--unk-text);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+html.dark-mode a:hover {
+  color: #f4a3a3;
+}
+
+/* =========================================================
+   Form fields
+   ========================================================= */
+
+html.dark-mode .input-base,
+html.dark-mode input[type=text],
+html.dark-mode input[type=number],
+html.dark-mode input[type=email],
+html.dark-mode input[type=date],
+html.dark-mode input[type=search],
+html.dark-mode input[type=url],
+html.dark-mode input[type=password],
+html.dark-mode select,
+html.dark-mode textarea,
+html.dark-mode .fake-input {
+  background-color: var(--unk-input);
+  border: 1px solid var(--unk-border);
+  color: var(--unk-text);
+}
+
+.input-base,
+input[type=text],
+input[type=number],
+input[type=email],
+input[type=date],
+input[type=search],
+input[type=url],
+input[type=password],
+select,
+textarea,
+.fake-input {
+  border-radius: var(--unk-radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-base:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--unk-accent) !important;
+  box-shadow: 0 0 0 3px var(--unk-accent-soft) !important;
+  outline: none;
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+
+.button {
+  border-radius: var(--unk-radius);
+  font-weight: 600;
+}
+
+.button:not(.outline):not(.text-button) {
+  background: var(--unk-accent);
+  border-color: var(--unk-accent);
+  box-shadow: 0 6px 18px -8px rgba(210, 72, 72, 0.7);
+}
+
+.button:not(.outline):not(.text-button):hover {
+  background: var(--unk-accent-hover);
+  border-color: var(--unk-accent-hover);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+html.dark-mode .button.outline {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--unk-text);
+}
+
+html.dark-mode .button.outline:hover {
+  border-color: var(--unk-accent);
+}
+
+/* "Login with Authentik": the page's one action, styled like Authentik's
+   full-width primary button */
+#oidc-login.button {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  background: var(--unk-accent);
+  border-color: var(--unk-accent);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(210, 72, 72, 0.7);
+}
+
+#oidc-login.button:hover {
+  background: var(--unk-accent-hover);
+  border-color: var(--unk-accent-hover);
+  box-shadow: 0 8px 22px -6px rgba(210, 72, 72, 0.85);
+}
+
+#oidc-login.button svg {
+  fill: currentColor;
+}
+
+/* native checkboxes/radios in brand red instead of browser blue */
+input[type=checkbox],
+input[type=radio] {
+  accent-color: var(--unk-accent);
+}
+
+/* =========================================================
+   Dropdowns / popups
+   ========================================================= */
+
+html.dark-mode .dropdown-menu,
+html.dark-mode .popup-body {
+  background: #1b1718;
+  border: 1px solid var(--unk-border);
+  border-radius: var(--unk-radius);
+}
