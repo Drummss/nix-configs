@@ -5,7 +5,7 @@ let
 in
 {
   virtualisation.oci-containers.containers.stalwart = {
-    image = "docker.io/stalwartlabs/stalwart:v0.16";
+    image = "docker.io/stalwartlabs/stalwart:v1.2.3";
     autoStart = true;
 
     ports = [
