@@ -59,6 +59,26 @@ in
         proxy_set_header X-Forwarded-Port 443;
       '';
     };
+
+    # JMAP push (EventSource) for Bulwark and other JMAP clients: the browser
+    # holds this connection open and Stalwart streams changes down it, so nginx
+    # must not buffer the response or close it after the default 60s.
+    locations."/jmap/" = {
+      proxyPass = "http://127.0.0.1:8088";
+
+      extraConfig = ''
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port 443;
+
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 1h;
+      '';
+    };
   };
 
   networking.hosts."127.0.0.1" = [
